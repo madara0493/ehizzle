@@ -1,0 +1,509 @@
+/* ==========================================================
+   EHIZZLE: style.css
+   Brand colours are saved as "variables" below. Change a value
+   here and it updates everywhere that uses it.
+   ========================================================== */
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --red: #d61a24;        /* matches the red joggers */
+  --red-dark: #b0121b;   /* used when you hover over red buttons */
+  --grey: #a8a8a8;       /* softer text on black */
+  --line: #2a2a2a;       /* thin borders */
+  --surface: #141414;    /* product cards */
+
+  --font-heading: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Reset: makes padding and borders count inside an element's width,
+   and removes the browser's default margins so we start clean. */
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul { margin: 0; padding: 0; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+/* height: auto stops the width/height attributes that Next.js adds from stretching images. */
+img { display: block; max-width: 100%; height: auto; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+
+/* Keyboard users see a red outline when they tab to a link or button. */
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo { height: 52px; width: auto; }
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  margin-right: auto;   /* pushes login and cart to the far right */
+}
+
+.header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
+
+.nav-link,
+.menu-trigger {
+  font-weight: 500;
+  cursor: pointer;
+}
+.nav-link:hover,
+.menu-trigger:hover { color: var(--red); }
+
+/* ---------- Dropdown menu (built from <details>) ---------- */
+.menu-item { position: relative; }   /* lets the dropdown sit under its button */
+
+.menu-trigger {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* A small chevron drawn with CSS: a box with two borders, rotated. */
+.menu-trigger::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.2s;
+}
+.menu-trigger[aria-expanded="true"]::after { transform: rotate(-135deg); }
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: -1rem;
+  min-width: 12rem;
+  padding: 0.5rem 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--red);
+  z-index: 10;
+}
+.dropdown a {
+  display: block;
+  padding: 0.6rem 1rem;
+}
+.dropdown a:hover { background: var(--red); }
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-block;
+  padding: 0.85rem 1.6rem;
+  font: inherit;
+  font-weight: 700;
+  border: 2px solid var(--red);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.button-red { background: var(--red); color: var(--white); }
+.button-red:hover { background: var(--red-dark); border-color: var(--red-dark); }
+
+.button-outline { background: transparent; color: var(--white); border-color: var(--white); }
+.button-outline:hover { background: var(--white); color: var(--black); }
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* two equal columns: text | picture */
+  min-height: 34rem;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 3rem 4vw;
+}
+
+.hero-text h1 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(3rem, 7vw, 6rem);   /* grows with the screen, within limits */
+  line-height: 1;
+}
+.hero-text p {
+  max-width: 28rem;
+  color: var(--grey);
+  font-size: 1.1rem;
+}
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+
+/* The set photo has a white background, so its panel is white. */
+.hero-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+}
+.hero-image img { width: 100%; max-width: 34rem; }
+
+/* ---------- Collections and product cards ---------- */
+.collection { padding: 4rem 4vw 1rem; }
+
+.collection h2 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 3px solid var(--red);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));  /* as many columns as fit */
+  gap: 1.5rem;
+}
+
+.product-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.product-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+.product-info {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 1.25rem 1.25rem;
+}
+.product-info h3 { font-size: 1.1rem; }
+.colour { color: var(--grey); }
+.price { font-weight: 700; font-size: 1.15rem; margin-bottom: 0.5rem; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 4rem;
+  padding: 2rem 4vw;
+  border-top: 1px solid var(--line);
+  color: var(--grey);
+  font-size: 0.9rem;
+}
+
+/* ---------- Notice (toast) ---------- */
+/* position: fixed floats it above the page, so nothing moves or gets covered for long.
+   pointer-events: none lets clicks pass straight through it, so it never blocks anything. */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 100;
+  max-width: calc(100% - 2rem);
+  padding: 0.85rem 1.25rem;
+  background: var(--white);
+  color: var(--black);
+  font-weight: 500;
+  border-left: 5px solid var(--red);
+  border-radius: 2px;
+  opacity: 0;                                       /* hidden by default */
+  transform: translate(-50%, 1rem);                 /* sitting slightly low */
+  transition: opacity 0.25s, transform 0.25s;       /* fade and slide in */
+  pointer-events: none;
+}
+.toast.show {                                       /* JavaScript adds the class "show" */
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Respect people who turn animations off in their device settings. */
+@media (prefers-reduced-motion: reduce) {
+  .toast { transition: none; }
+}
+
+/* ---------- Phones and small screens ---------- */
+@media (max-width: 760px) {
+  .site-header { flex-wrap: wrap; padding: 0.75rem 1rem; }
+  .logo { height: 44px; }
+  .main-nav { order: 3; width: 100%; margin-right: 0; }   /* menu drops to its own row */
+
+  .hero { grid-template-columns: 1fr; }                   /* stack text above picture */
+  .hero-text { padding: 2.5rem 1.25rem; }
+
+  .collection { padding: 3rem 1rem 1rem; }
+  .product-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }  /* two per row on phones */
+  .product-info { padding: 0.75rem; }
+  .button { padding: 0.7rem 1rem; }
+}
+
+/* ==========================================================
+   STEP 3: size picker and cart
+   ========================================================== */
+[hidden] { display: none !important; }   /* makes the HTML "hidden" attribute always win */
+body.no-scroll { overflow: hidden; }     /* stops the page scrolling behind the open cart */
+
+/* The Cart link is now a <button>, so remove the default button look. */
+.cart-button,
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 500;
+  color: inherit;
+}
+
+/* ---------- Size picker on product cards ---------- */
+.size-field { display: grid; gap: 0.25rem; font-size: 0.9rem; color: var(--grey); }
+.size-select {
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: var(--white);
+  background: var(--black);
+  border: 1px solid var(--grey);
+  border-radius: 2px;
+}
+.size-select:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+/* ---------- Cart panel ---------- */
+.cart-overlay {
+  position: fixed;
+  inset: 0;                         /* shorthand for top, right, bottom, left all 0 */
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0s 0.3s;
+}
+.cart-overlay.open { opacity: 1; visibility: visible; transition: opacity 0.3s; }
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  width: min(26rem, 100%);
+  background: var(--surface);
+  border-left: 3px solid var(--red);
+  transform: translateX(100%);      /* parked off the right edge of the screen */
+  visibility: hidden;               /* hidden panels can't be tabbed into */
+  transition: transform 0.3s, visibility 0s 0.3s;
+}
+.cart-drawer.open { transform: none; visibility: visible; transition: transform 0.3s; }
+
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.cart-header h2 { font-family: var(--font-heading); font-weight: 400; font-size: 1.75rem; }
+.close-button {
+  background: none;
+  border: 1px solid var(--grey);
+  border-radius: 2px;
+  padding: 0.4rem 0.8rem;
+  font: inherit;
+  color: var(--white);
+  cursor: pointer;
+}
+.close-button:hover { background: var(--white); color: var(--black); }
+.close-button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+.cart-empty { padding: 1.5rem 1.25rem; color: var(--grey); }
+
+.cart-items { flex: 1; overflow-y: auto; padding: 0 1.25rem; }   /* the list scrolls if it gets long */
+.cart-item {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.cart-item-image { width: 5rem; aspect-ratio: 4 / 5; object-fit: cover; }
+.cart-item-details h3 { font-size: 1rem; }
+.cart-item-details .price { margin: 0.25rem 0 0.5rem; font-size: 1rem; }
+
+.quantity { display: flex; align-items: center; gap: 0.5rem; }
+.quantity button {
+  min-width: 2rem;
+  height: 2rem;
+  background: var(--black);
+  border: 1px solid var(--grey);
+  border-radius: 2px;
+  font: inherit;
+  color: var(--white);
+  cursor: pointer;
+}
+.quantity button:hover { border-color: var(--red); color: var(--red); }
+.quantity button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.quantity .remove { margin-left: auto; padding: 0 0.6rem; border-color: transparent; color: var(--grey); text-decoration: underline; }
+
+.cart-footer { padding: 1rem 1.25rem 1.5rem; border-top: 1px solid var(--line); display: grid; gap: 0.75rem; }
+.cart-total { display: flex; justify-content: space-between; font-size: 1.25rem; }
+.cart-note { color: var(--grey); font-size: 0.9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-drawer, .cart-overlay { transition: none; }
+}
+
+/* ==========================================================
+   STEP 4: checkout and confirmation pages
+   ========================================================== */
+.page { padding: 2.5rem 4vw 1rem; max-width: 72rem; margin: 0 auto; }
+.page-title { font-family: var(--font-heading); font-weight: 400; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.1; margin-bottom: 1.5rem; }
+.empty-note { color: var(--grey); font-size: 1.1rem; }
+.text-link { color: var(--white); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
+.text-link:hover { color: var(--red); }
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 3fr 2fr;     /* form is wider than the summary */
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.checkout-form { display: grid; gap: 1.5rem; }
+fieldset { margin: 0; padding: 1.25rem; border: 1px solid var(--line); display: grid; gap: 1rem; }
+legend { padding: 0 0.5rem; font-weight: 700; font-size: 1.1rem; }
+
+.field { display: grid; gap: 0.35rem; }
+.field label { font-size: 0.95rem; color: var(--grey); }
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 0.75rem;
+  font: inherit;
+  color: var(--white);
+  background: var(--black);
+  border: 1px solid var(--grey);
+  border-radius: 2px;
+}
+.field textarea { resize: vertical; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+/* A red border appears only after the customer has typed something wrong. */
+.field input:user-invalid, .field select:user-invalid, .field textarea:user-invalid { border-color: var(--red); }
+
+.demo-note {
+  padding: 0.9rem 1.1rem;
+  background: var(--surface);
+  border-left: 4px solid var(--red);
+  color: var(--grey);
+}
+.demo-note strong { color: var(--white); }
+.checkout-form .button { justify-self: start; }
+.button:disabled { opacity: 0.6; cursor: wait; }
+
+.order-summary { padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); }
+.order-summary h2 { font-family: var(--font-heading); font-weight: 400; font-size: 1.5rem; margin-bottom: 0.75rem; }
+.order-summary .second-heading { margin-top: 1.5rem; }
+.order-summary p { color: var(--grey); }
+
+.summary-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.summary-list li span:last-child { white-space: nowrap; }
+.summary-totals { margin-top: 0.5rem; }
+.summary-total { font-weight: 700; font-size: 1.2rem; border-bottom: 0; }
+
+.order-number { margin-bottom: 1.25rem; font-size: 1.1rem; }
+.confirmation-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem; margin: 1.5rem 0 2rem; align-items: start; }
+
+@media (max-width: 760px) {
+  .page { padding: 1.5rem 1rem 0.5rem; }
+  .checkout-layout, .confirmation-grid { grid-template-columns: 1fr; }   /* stack on phones */
+  .order-summary { order: -1; }   /* on the checkout page, summary appears first */
+}
+
+/* ==========================================================
+   STEP 5: product page, About, Contact, footer links
+   ========================================================== */
+.card-link { display: block; }
+.product-info h3 a:hover { color: var(--red); }
+
+.breadcrumb { margin-bottom: 1.25rem; color: var(--grey); font-size: 0.95rem; }
+.breadcrumb a:hover { color: var(--red); text-decoration: underline; }
+
+.product-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+.product-detail-image { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--line); }
+.product-detail-info { display: grid; gap: 0.9rem; align-content: start; max-width: 28rem; }
+.product-detail-info h1 { font-family: var(--font-heading); font-weight: 400; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.05; }
+.product-detail-info .price { font-size: 1.6rem; margin-bottom: 0; }
+.product-detail-info .button { justify-self: start; }
+.detail-list { list-style: disc; padding-left: 1.2rem; display: grid; gap: 0.3rem; color: var(--grey); }
+
+.related { margin-top: 4rem; }
+.related h2 { font-family: var(--font-heading); font-weight: 400; font-size: 2rem; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 3px solid var(--red); }
+
+.prose { display: grid; gap: 1.25rem; max-width: 40rem; font-size: 1.15rem; justify-items: start; }
+.contact-form { display: grid; gap: 1.1rem; max-width: 34rem; margin-top: 1.5rem; }
+.contact-form .button { justify-self: start; }
+
+.footer-links { display: flex; gap: 1.5rem; margin-bottom: 1rem; }
+.footer-links a { color: var(--white); font-weight: 500; }
+.footer-links a:hover { color: var(--red); }
+
+@media (max-width: 760px) {
+  .product-detail { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+
+/* ==========================================================
+   STEP 6b: accounts and the CEO page
+   ========================================================== */
+.header-user { color: var(--grey); }
+.auth-page { max-width: 34rem; margin: 0; }
+.auth-form { display: grid; gap: 1.1rem; }
+.auth-form .button { justify-self: start; }
+.auth-switch { color: var(--grey); }
+.form-error { color: #ff6b70; font-weight: 500; }
+.demo-note code { padding: 0.1rem 0.35rem; background: var(--black); border: 1px solid var(--line); }
+
+.table-wrap { overflow-x: auto; margin-top: 1.5rem; }
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th, .data-table td { padding: 0.85rem 1rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.data-table th { color: var(--grey); font-weight: 500; border-bottom: 2px solid var(--red); }
+
+/* ---------- Show/hide password and field errors ---------- */
+.password-wrap { position: relative; }
+.password-wrap input { padding-right: 3.25rem; }
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.4rem;
+  transform: translateY(-50%);
+  display: flex;
+  padding: 0.5rem;
+  background: none;
+  border: 0;
+  color: var(--grey);
+  cursor: pointer;
+}
+.password-toggle:hover { color: var(--white); }
+.password-toggle:focus-visible { outline: 3px solid var(--red); outline-offset: 1px; }
+/* Hide the eye that Edge adds by itself, so there is only ours. */
+input::-ms-reveal, input::-ms-clear { display: none; }
+
+.field-error { color: #ff6b70; font-size: 0.9rem; font-weight: 500; }
+.field input[aria-invalid="true"] { border-color: var(--red); }
