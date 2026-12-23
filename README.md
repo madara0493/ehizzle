@@ -43,3 +43,25 @@ Never share the .env.local file or commit it to GitHub. (.gitignore already excl
 - src/app/(checkout)/            checkout and confirmation
 - supabase/schema.sql            the database setup (fresh projects)
 - supabase/migration-unique-username.sql   update for a project you already set up
+
+## CEO email alert (step 6c)
+Every new sign-up sends the CEO an email with ONLY the username and email.
+1. Make a free account at https://resend.com (use the email you want alerts sent to).
+2. Resend > API Keys > Create API Key > "Sending access". Copy it (starts with re_).
+3. Make a secret password. In PowerShell run:
+
+       [guid]::NewGuid().ToString("N") + [guid]::NewGuid().ToString("N")
+
+4. Add three lines to .env.local (and the same three in Vercel > Settings > Environment Variables):
+
+       RESEND_API_KEY=re_...
+       CEO_EMAIL=the email on your Resend account
+       WEBHOOK_SECRET=the long text from step 3
+
+5. In Supabase: Database > Webhooks > Create. Table: public.profiles. Event: Insert.
+   Type: HTTP Request. Method: POST. URL: https://YOUR-LIVE-ADDRESS/api/notify-ceo
+   Headers: Content-Type = application/json  and  Authorization = Bearer THE-SAME-SECRET
+   Timeout: 5000.
+6. Redeploy on Vercel (it only reads new settings on a fresh deploy), then sign up a test customer.
+
+Until you verify your own domain in Resend, alerts can only go to your own Resend email.
