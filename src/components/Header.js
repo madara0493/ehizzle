@@ -106,8 +106,8 @@ export default function Header() {
       <div className="header-actions">
         {user ? (
           <>
-            {profile && ["ceo", "admin"].includes(profile.role) && (
-              <Link href="/admin" className="nav-link">New customers</Link>
+            {profile && ["ceo", "staff", "admin"].includes(profile.role) && (
+              <Link href="/admin" className="nav-link">Admin</Link>
             )}
             <span className="header-user">Hi, {profile?.username ?? "there"}</span>
             <button type="button" className="nav-link link-button" onClick={handleLogout}>Log out</button>

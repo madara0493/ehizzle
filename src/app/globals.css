@@ -507,3 +507,24 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 
 .field-error { color: #ff6b70; font-size: 0.9rem; font-weight: 500; }
 .field input[aria-invalid="true"] { border-color: var(--red); }
+
+/* ==========================================================
+   STEP 6d: orders and the admin pages
+   ========================================================== */
+.back-link { display: inline-block; margin-bottom: 1rem; color: var(--grey); }
+.back-link:hover { color: var(--red); }
+
+.admin-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.25rem; max-width: 44rem; }
+.admin-card { display: grid; gap: 0.4rem; padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--red); }
+.admin-card:hover { background: #1c1c1c; }
+.admin-card h2 { font-family: var(--font-heading); font-weight: 400; font-size: 1.6rem; }
+.admin-card p { color: var(--grey); }
+
+.status { display: inline-block; padding: 0.15rem 0.6rem; border: 1px solid var(--grey); border-radius: 2px; font-size: 0.9rem; }
+.status-pending { border-color: #e0b04a; color: #e0b04a; }
+.status-processing, .status-shipped { border-color: #6db3f2; color: #6db3f2; }
+.status-delivered { border-color: #5ccb7f; color: #5ccb7f; }
+.status-cancelled { border-color: var(--grey); color: var(--grey); }
+
+.status-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+.status-form label { color: var(--grey); }

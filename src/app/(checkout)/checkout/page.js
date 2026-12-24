@@ -11,27 +11,52 @@ export default function CheckoutPage() {
   const { cart, loaded, subtotal, clearCart } = useCart();
   const router = useRouter();
   const [area, setArea] = useState("");      // the chosen Lagos area
-  const [placing, setPlacing] = useState(false); // true while the demo order is "processing"
+  const [placing, setPlacing] = useState(false); // true while the order is being sent
+  const [error, setError] = useState("");
 
   const fee = getDeliveryFee(area); // null until an area is chosen
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault(); // the browser has already checked the required fields
     const data = new FormData(event.currentTarget);
+    const customer = { name: data.get("name").trim(), email: data.get("email").trim(), phone: data.get("phone").trim() };
+    const delivery = { address: data.get("address").trim(), area };
 
-    const order = {
-      number: "EHZ-" + Date.now().toString().slice(-6),
-      placedAt: new Date().toISOString(),
-      customer: { name: data.get("name").trim(), email: data.get("email").trim(), phone: data.get("phone").trim() },
-      delivery: { address: data.get("address").trim(), area, fee },
-      items: cart,
-      subtotal,
-      total: subtotal + fee,
-    };
-
-    // Pretend to process a payment for a moment, so the demo feels real.
+    setError("");
     setPlacing(true);
-    setTimeout(() => {
+
+    try {
+      // We send WHAT was ordered, never prices. The server looks the prices up itself.
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customer,
+          delivery,
+          items: cart.map((item) => ({ id: item.id, size: item.size, quantity: item.quantity })),
+        }),
+      });
+
+      let order;
+      if (response.ok) {
+        order = (await response.json()).order; // the saved order, with the server's numbers
+      } else if (response.status === 503) {
+        // The database isn't connected for orders yet: carry on as a plain demo, saved in this browser only.
+        order = {
+          number: "EHZ-" + Date.now().toString().slice(-6),
+          placedAt: new Date().toISOString(),
+          customer,
+          delivery: { ...delivery, fee },
+          items: cart,
+          subtotal,
+          total: subtotal + fee,
+        };
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+      } else {
+        const problem = await response.json().catch(() => ({}));
+        throw new Error(problem.error || "Something went wrong. Please try again.");
+      }
+
       try {
         localStorage.setItem(ORDER_KEY, JSON.stringify(order));
       } catch {
@@ -39,7 +64,10 @@ export default function CheckoutPage() {
       }
       clearCart();
       router.push("/confirmation");
-    }, 1200);
+    } catch (problem) {
+      setError(problem.message || "Something went wrong. Please try again.");
+      setPlacing(false);
+    }
   }
 
   // Wait until the saved cart has been read, so we don't flash "empty cart" by mistake.
@@ -102,8 +130,10 @@ export default function CheckoutPage() {
           </fieldset>
 
           <div className="demo-note">
-            <strong>Demo checkout.</strong> No payment is taken and nothing is delivered. Your details stay in this browser only.
+            <strong>Demo checkout.</strong> No payment is taken and nothing is delivered. Your order is saved so the shop team can see it.
           </div>
+
+          {error && <p className="form-error" role="alert">{error}</p>}
 
           <button type="submit" className="button button-red" disabled={placing}>
             {placing ? "Placing your order..." : "Place demo order"}
