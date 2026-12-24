@@ -6,16 +6,13 @@
 
 > This is a portfolio project. **No real payments are taken** and nothing is delivered. Prices and delivery fees are placeholders.
 
-<!--
-SCREENSHOTS: take them as described in docs/CASE_STUDY.md, save them in docs/screenshots/
-with these exact names, then delete this line and the closing line below to show them.
+## Screenshots
 
 ![Home page](docs/screenshots/home.png)
 ![Product page](docs/screenshots/product.png)
 ![Cart](docs/screenshots/cart.png)
 ![Checkout](docs/screenshots/checkout.png)
 ![Admin orders](docs/screenshots/admin-orders.png)
--->
 
 ## Features
 
