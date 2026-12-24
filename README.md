@@ -12,7 +12,7 @@
 ![Product page](docs/screenshots/product.png)
 ![Cart](docs/screenshots/cart.png)
 ![Checkout](docs/screenshots/checkout.png)
-![Admin orders](docs/screenshots/admin-orders.png)
+![Admin orders](docs/screenshots/admin-order.png)
 
 ## Features
 
