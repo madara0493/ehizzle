@@ -1,8 +1,7 @@
 # Ehizzle: building an online store for a streetwear brand
 
-Fill in the **[brackets]** with your own details. Everything else describes what was actually built.
 
-**Live:** https://ehizzle.vercel.app  |  **Code:** https://github.com/[YOUR-GITHUB-USERNAME]/ehizzle
+**Live:** https://ehizzle.vercel.app  |  **Code:** https://github.com/madara0493/ehizzle
 
 ---
 
@@ -10,7 +9,7 @@ Fill in the **[brackets]** with your own details. Everything else describes what
 
 Ehizzle is a streetwear brand from Lagos. I built its online store as a full-stack project: customers can browse, sign up, order for delivery in Lagos, and the team manages orders from an admin area. It runs in demo mode with no real payments.
 
-**My role:** designer and developer, working alone, over [X weeks].
+**My role:** designer and developer, working alone, over 3 weeks.
 **Brand assets:** the Ehizzle logo and product mockups are mine.
 **Stack:** Next.js, React, Supabase (PostgreSQL and Auth), Resend, Vercel.
 
